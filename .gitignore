@@ -193,3 +193,17 @@ cython_debug/
 # Secrets (never commit these)
 secrets.py
 .env
+# macOS
+.DS_Store
+
+# Compiled C files
+*.o
+*.out
+*.dSYM/
+
+# Editor settings
+.vscode/
+
+# Secrets (never commit these)
+secrets.py
+.env
