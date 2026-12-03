@@ -179,3 +179,17 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# macOS
+.DS_Store
+
+# Compiled C files
+*.o
+*.out
+*.dSYM/
+
+# Editor settings
+.vscode/
+
+# Secrets (never commit these)
+secrets.py
+.env
