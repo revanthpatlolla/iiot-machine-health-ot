@@ -63,3 +63,10 @@ Then open http://PI-IP:8000 in a browser.
 Modbus TCP has no authentication and no encryption. Part 2 reads and writes the registers
 from an attacker machine (disabling the alarm by overwriting register 3), then defends with
 network segmentation and anomaly detection, following ISA/IEC 62443.
+
+## Acknowledgements
+
+- Designed, wired and operated by Revanth Patlolla (B.Tech EIE, VNR VJIET).
+- Built with step-by-step guidance from Claude (Anthropic), used as a learning and
+  pair-programming assistant.
+- Notes and messages dictated with Wispr Flow.
