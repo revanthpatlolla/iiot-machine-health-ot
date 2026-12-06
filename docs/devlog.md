@@ -24,4 +24,8 @@ Industrial Machine Health Monitoring System (OT security project)
 - Full chain works: sensor to calibrate to RMS and alarm to Modbus TCP to SCADA dashboard
 - Recorded a demo video of the alarm triggering when the sensor is shaken
 
-Next: write the README with a block diagram, then start Project 2 (attack and defend the Modbus link)
+##  6 Dec 2026 - Day 3
+
+- Wrote attack/disable_alarm.py that makes the treshold of alarm high, so even if there is more vibration the alarm does not show up
+- Now ran this code and managed to edit treshold via Modbus TCP as it is not authenticated 
+- The code works and even if the sensor is subjected to high vibrations the alarm did not show up
