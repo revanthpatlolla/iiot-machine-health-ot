@@ -26,6 +26,7 @@ Industrial Machine Health Monitoring System (OT security project)
 
 ##  6 Dec 2026 - Day 3
 
-- Wrote attack/disable_alarm.py that makes the treshold of alarm high, so even if there is more vibration the alarm does not show up
+- Wrote attack/disable_alarm.py that makes the threshold of alarm high, so even heavy vibrations does not trigger alarm
 - Now ran this code and managed to edit treshold via Modbus TCP as it is not authenticated 
 - The code works and even if the sensor is subjected to high vibrations the alarm did not show up
+- Restored the real treshold and the alarm works correctly again
