@@ -70,3 +70,15 @@ network segmentation and anomaly detection, following ISA/IEC 62443.
 - Built with step-by-step guidance from Claude (Anthropic), used as a learning and
   pair-programming assistant.
 - Notes and messages dictated with Wispr Flow.
+
+## Security: Attack & Defense (OT/ICS)
+
+Beyond monitoring, this project includes a full **attack-and-defense** exercise on the live hardware, treating the Modbus layer as an industrial control system (ICS).
+
+- **Attack** (`attack/`) — nmap reconnaissance, a Modbus register-overwrite exploit that disables the vibration alarm, and a Wireshark capture proving Modbus traffic is unauthenticated plaintext.
+- **Defense** (`defense/`) — two independent layers:
+  - **Detection** — a watchdog service that monitors register integrity and logs tampering.
+  - **Segmentation** — a host firewall (ufw) that hides the Modbus port from the network.
+  - The server and watchdog run as **systemd services** (auto-start on boot, auto-restart on crash); the whole defense survives a power cycle.
+
+See `defense/README.md` for the full write-up, commands, and evidence. Mapped to **IEC 62443** concepts: zones & conduits, least privilege, defense in depth, integrity monitoring.

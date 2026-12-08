@@ -1,0 +1,18 @@
+[Unit]
+Description=OT Security Watchdog (register integrity monitor)
+After=modbus-server.service
+Requires=modbus-server.service
+
+[Service]
+Type=simple
+User=suhaspatlolla
+WorkingDirectory=/home/suhaspatlolla
+ExecStartPre=/bin/sleep 5
+ExecStart=/usr/bin/python3 -u /home/suhaspatlolla/anomaly_monitor.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
+

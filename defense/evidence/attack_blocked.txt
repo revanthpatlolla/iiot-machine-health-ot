@@ -1,0 +1,25 @@
+OT SECURITY DEFENSE - PROOF THE FIREWALL BLOCKS THE MODBUS ATTACK
+=================================================================
+
+BEFORE the firewall:  nmap showed 502/tcp OPEN, and disable_alarm.py
+successfully wrote 65535 to register 3 (alarm disabled).
+
+AFTER enabling the ufw firewall (allow 22/tcp, deny 502/tcp):
+
+--- Recon blocked:  nmap -p 502 192.168.1.46 ---
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-12-07 21:35 +0530
+Nmap scan report for 192.168.1.46
+Host is up (0.00030s latency).
+
+PORT     STATE    SERVICE
+502/tcp filtered mbap
+
+Nmap done: 1 IP address (1 host up) scanned in 2.29 seconds
+
+--- Exploit blocked:  python3 disable_alarm.py ---
+Connection to (192.168.1.46, 502) failed: timed out
+Could not connect to 192.168.1.46
+
+PERSISTENCE CONFIRMED: after a full Pi reboot with no manual steps,
+the attack still times out - the firewall rebuilds itself on boot,
+and the Modbus server + watchdog auto-start as systemd services.
